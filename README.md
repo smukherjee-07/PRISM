@@ -1,46 +1,46 @@
 # PRISM
 
-Predictive Reliability and Infrastructure Status Monitor — Team 90, Project Exhibition 2.
+**Predictive Reliability and Infrastructure Status Monitor**
 
-## Overview
+Spot drives likely to fail and cloud services that are down, from one dashboard.
 
-- TODO: Write short project summary covering Layer 1 (drive failure prediction for Seagate `ST12000NM0008`, Backblaze Q4 2025–Q3 2026, SMART 5, 187, 188, 197, 198, 30-day horizon) and Layer 2 (public status feeds from AWS, Google Cloud, GitHub, and Cloudflare).
-- TODO: Add Python 3.11+ requirement and fixed project rules (chronological splits with 30-day gaps, backward-only rolling features, cross-quarter drive history, censoring rule, file-based module contracts, no committed datasets or trained models).
+## What it will do
 
-## Architecture / Layers
+| Layer | Goal |
+| :--- | :--- |
+| **Drive failure prediction** | Estimate whether a Seagate ST12000NM0008 drive will fail within 30 days, using Backblaze data, and explain each alert with SHAP |
+| **Live outage radar** | Show the public status of AWS, Google Cloud, GitHub and Cloudflare, with cached fallback |
 
-- TODO: Link to `docs/architecture.md`.
-- Layer 1: ETL, feature engineering (`fail_30d`, rolling SMART features), models (Logistic Regression, Random Forest, XGBoost, PyTorch LSTM), SHAP explanations, evaluation (Precision, Recall, PR AUC, False Alarm Rate).
-- Layer 2: Status feed fetchers (JSON, RSS, Atom) with timeouts, error handling, and cached snapshot fallback under `data/snapshots/` (created at runtime).
-- UI: Streamlit app with two tabs (`Risk Replay` and `Live Status Radar`).
+## How it works
 
-## Setup
+```mermaid
+flowchart LR
+  A[Backblaze data] --> B[ETL] --> C[Features] --> D[Models] --> E[Predictions] --> H[Streamlit dashboard]
+  F[Cloud status feeds] --> G[Fetch and cache] --> H
+```
 
-- TODO: Link to `docs/setup_guide.md`.
+**Models:** Logistic Regression, Random Forest, XGBoost and an LSTM.
 
-## Folder Map
+**Evaluation:** chronological splits with a 30-day gap, measured by Precision, Recall, PR AUC and False Alarm Rate.
 
-- `scripts/` — thin CLI runners
-- `src/prism/` — core package (`data`, `features`, `models`, `evaluation`, `feeds`, `contracts.py`)
-- `app/` — Streamlit dashboard
-- `data/` — runtime data folders (ignored by Git except `.gitkeep`)
-- `outputs/` — runtime model outputs and `results.csv` (ignored by Git except `.gitkeep`)
-- `samples/` — fake interface sample files
-- `notebooks/` — EDA and correlation notebooks
-- `experiments/` — experiment log, summary, and comparison script
-- `tests/` — test suite and test report template
-- `docs/` — setup, architecture, and model versions documentation
+## Stack
 
-## Team
+Python 3.11+, scikit-learn, XGBoost, PyTorch, SHAP and Streamlit.
 
-- Soumallaya (Lead): Architecture, contracts, models, SHAP, splits, evaluation, integration, PR approval
-- Aryan Chirag: Data engineering and ETL
-- Anway Basu: EDA, `fail_30d`, rolling features
-- Ansh Tiwari: Experiment tracking, result analysis, documentation (low end laptop)
-- Rudraksha Gaharwar: Dashboard and live feeds (low end laptop)
-- Subhradip Roy: Testing, validation, test reports
+## Team 90
 
-## Workflow
+| Member | Role |
+| :--- | :--- |
+| Soumallaya Mukherjee (Lead) | ML, evaluation and integration |
+| Aryan Chirag | Data engineering |
+| Anway Basu | EDA and feature engineering |
+| Ansh Tiwari | Experiment tracking and documentation |
+| Rudraksha Gaharwar | Dashboard and status feeds |
+| Subhradip Roy | Testing and validation |
 
-- TODO: Document PR workflow (no direct changes to `main`).
-- Owner: Ansh Tiwari writes, Soumallaya approves.
+
+## Contributing
+
+Work on a branch and open a pull request. No direct pushes to `main`, and no datasets or trained models in Git.
+
+Setup steps will be in [`docs/setup_guide.md`](docs/setup_guide.md).
