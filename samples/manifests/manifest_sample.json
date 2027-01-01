@@ -1,0 +1,9 @@
+{
+  "dataset_version": "FAKE-v0.0.0",
+  "quarter": "2025Q4",
+  "row_count": 4,
+  "drive_count": 2,
+  "failure_count": 1,
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "created_at": "2026-08-01T00:00:00Z"
+}

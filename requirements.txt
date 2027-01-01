@@ -1,0 +1,32 @@
+# PRISM Python dependencies (comment-only skeleton; Owner: Soumallaya)
+# Target Python: 3.11+
+#
+# Note: App-only / low-end laptops should not need torch.
+# Consider splitting into base/app/train extras or separate requirements files later.
+#
+# Data & IO
+# OPEN: duckdb or polars
+# pyarrow
+# numpy
+# pandas
+#
+# Visualization
+# matplotlib
+# seaborn
+# OPEN: plotly or altair
+#
+# Modeling & Explainability
+# scikit-learn
+# xgboost
+# torch
+# shap
+# joblib
+#
+# App & Live Feeds
+# streamlit
+# httpx
+# feedparser
+#
+# Testing & Linting
+# pytest
+# ruff

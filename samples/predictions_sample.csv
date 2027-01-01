@@ -1,0 +1,5 @@
+date,serial_number,model_name,risk_score,risk_flag,top_features
+2026-07-01,FAKE0001,logistic_regression,0.12,0,"smart_5_raw:0.05;smart_197_raw:0.03"
+2026-07-02,FAKE0001,logistic_regression,0.18,0,"smart_5_raw:0.07;smart_187_raw:0.04"
+2026-07-01,FAKE0002,logistic_regression,0.87,1,"smart_187_raw:0.35;smart_5_raw:0.28"
+2026-07-02,FAKE0002,logistic_regression,0.91,1,"smart_187_raw:0.41;smart_198_raw:0.22"

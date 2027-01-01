@@ -1,0 +1,19 @@
+# PRISM project configuration (comment-only skeleton; Owner: Soumallaya)
+#
+# [build-system]
+# requires and build-backend for packaging src/prism
+#
+# [project]
+# name = "prism"
+# requires-python = ">=3.11"
+# package source layout: prism under src/
+# editable install: pip install -e .
+# OPEN: duckdb or polars; plotly or altair
+#
+# [tool.pytest.ini_options]
+# testpaths = ["tests"]
+# pythonpath = ["src"]
+#
+# [tool.ruff]
+# target-version = "py311"
+# line-length and lint rules for src/, scripts/, app/, tests/, experiments/
